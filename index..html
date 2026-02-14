@@ -1,0 +1,307 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Avisa Nariswari Putri Dermawan 22nd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --soft-pink: #fff0f3;
+            --dark-pink: #d81b60;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: var(--soft-pink);
+            color: #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(255, 133, 162, 0.4);
+            margin-bottom: 20px;
+            animation: bounce 3s infinite;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 7vw, 4rem);
+            color: var(--dark-pink);
+            margin: 10px 0;
+        }
+
+        .sub-title {
+            letter-spacing: 3px;
+            color: var(--primary-pink);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .countdown-container {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .time-box {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 12px;
+            min-width: 65px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+        }
+
+        .btn-surprise {
+            padding: 18px 45px;
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .layer-reveal {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            padding-bottom: 100px;
+            animation: fadeIn 2s ease;
+        }
+
+        .gallery-container {
+            width: 100%;
+            overflow: hidden;
+            margin: 30px 0;
+            border-radius: 20px;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 15px;
+            animation: scroll 25s linear infinite;
+        }
+
+        .gallery-track img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid white;
+        }
+
+        .love-letter {
+            background: white;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--dark-pink);
+            text-align: left;
+        }
+
+        .love-letter h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2rem;
+            margin-top: 0;
+        }
+
+        .funny-quote {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 12px;
+            font-style: italic;
+            border-left: 4px solid var(--primary-pink);
+            margin: 20px 0;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-fly {
+            position: absolute;
+            color: var(--primary-pink);
+            animation: fly 5s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdaySong" loop>
+        <source src="hbd.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <section class="hero" id="layer1">
+        <img src="1.jpeg" alt="Avisa Nariswari" class="profile-img">
+        <p class="sub-title">HAPPY BIRTHDAY SAYANGG</p>
+        <h1 class="title">Avisa Nariswari Putri Dermawan</h1>
+        
+        <div class="countdown-container">
+            <div class="time-box"><span id="days">00</span> Hari</div>
+            <div class="time-box"><span id="hours">00</span> Jam</div>
+            <div class="time-box"><span id="mins">00</span> Menit</div>
+        </div>
+
+        <button class="btn-surprise" onclick="startCelebration()">Buka Hadiah ✨</button>
+    </section>
+
+    <section class="layer-reveal" id="layerReveal">
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <img src="1.jpeg">  
+                <img src="2.jpeg"> 
+                <img src="3.jpeg"> 
+                <img src="4.jpeg">
+                <img src="5.jpeg"> 
+                <img src="6.jpeg"> 
+                <img src="7.jpeg">
+                <img src="8.jpeg"> 
+                <img src="9.jpeg"> 
+                <img src="10.jpeg"> 
+                <img src="11.jpeg"> 
+                <img src="12.jpeg"> 
+                
+            </div>
+        </div>
+
+        <div class="love-letter">
+            <h3>Untuk Avisa Sayang...</h3>
+            <p>Selamat ulang tahun yang ke-22, <b>Ceu Minul!</b> 💖</p>
+            <p>Di usia yang baru ini, aku cuma mau bilang kalau kamu itu alasan kenapa aku semangat tiap hari. Terima kasih sudah jadi orang paling sabar dan paling cantik di mataku.</p>
+            
+            <div class="funny-quote">
+                "Katanya umur 22 itu makin dewasa, tapi tenang aja... kalau mau manja-manja jadi bayi gede lagi, pundakku selalu siap kok walau jauh di bojonegoro. Lagian kamu makin tua makin lucu, untung sayang!"
+            </div>
+
+            <p>Semoga semua impianmu tercapai, sehat terus, dan makin bahagia bareng aku, Amiin.</p>
+            <p style="text-align: right; font-weight: 600; color: var(--dark-pink); margin-top: 20px;">
+                Orang Paling Tampan Sebandung Raya,<br>
+                <span style="font-size: 1.2rem;">— Pahmi Banyu Pamungkas</span>
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // 1. Countdown Logic
+        const targetDate = new Date("Feb 18, 2026 00:00:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            const d = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+            const h = Math.max(0, Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+            const m = Math.max(0, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+            document.getElementById("days").innerText = d < 10 ? "0"+d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0"+h : h;
+            document.getElementById("mins").innerText = m < 10 ? "0"+m : m;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Start Celebration
+        function startCelebration() {
+            // Putar musik MP3
+            const audio = document.getElementById("birthdaySong");
+            audio.play().catch(error => {
+                console.log("Autoplay dicegah browser, tapi tombol sudah diklik jadi harusnya aman.");
+            });
+
+            // Munculkan Layer Kejutan
+            document.getElementById("layerReveal").style.display = "block";
+            
+            // Scroll otomatis ke bawah
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.getElementById("layerReveal").offsetTop,
+                    behavior: 'smooth'
+                });
+            }, 100);
+
+            // Efek Confetti
+            var end = Date.now() + (10 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff85a2', '#d81b60'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff85a2', '#d81b60'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            alert("CIEEE MAKIN TUAAA! ❤️\nCek kejutan di bawah ya!");
+        }
+
+        // 3. Efek Hati Terbang
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.classList.add("heart-fly");
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.getElementById("heartBg").appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
